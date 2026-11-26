@@ -113,6 +113,18 @@ h1{font-size:46px}
 .final h2{font-size:40px}
 }
 </style>
+<!-- Meta Pixel (Pixel Dicas Essenciais) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1112025736354496');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1112025736354496&ev=PageView&noscript=1"/></noscript>
+<!-- Fim do Meta Pixel -->
 </head>
 <body>
 <div class="top">NATAL LUCRATIVO • RECEITAS DE NATAL PARA VENDER</div>
@@ -315,7 +327,11 @@ h1{font-size:46px}
 const CHECKOUT_URL = "https://pay.kiwify.com.br/0s4mN37"; // checkout da Kiwify
 function goCheckout(event){
   event.preventDefault();
-  if(CHECKOUT_URL.trim()){ window.location.href = CHECKOUT_URL; }
+  if(CHECKOUT_URL.trim()){
+    var url = CHECKOUT_URL + (location.search ? (CHECKOUT_URL.indexOf('?')>-1 ? '&' : '?') + location.search.slice(1) : '');
+    try{ if(window.fbq){ fbq('track','InitiateCheckout',{value:27,currency:'BRL',content_name:'Natal Lucrativo'}); } }catch(e){}
+    setTimeout(function(){ window.location.href = url; }, 400);
+  }
   else { alert("As vendas abrem em instantes. Tente de novo daqui a pouco."); }
   return false;
 }
